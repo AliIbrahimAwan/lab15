@@ -19,6 +19,8 @@ class MyApp extends StatelessWidget {
   }
 }
 
+enum TaskFilter { all, pending, completed }
+
 class LabChecklist extends StatefulWidget {
   const LabChecklist({super.key});
 
@@ -55,6 +57,7 @@ class _LabChecklistState extends State<LabChecklist> {
     ),
   ];
 
+  TaskFilter filter = TaskFilter.all;
   final completed = <int>{};
 
   @override
@@ -124,7 +127,30 @@ class _LabChecklistState extends State<LabChecklist> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                for (var i = 0; i < tasks.length; i++) buildTask(i, colors),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    for (final option in TaskFilter.values)
+                      ChoiceChip(
+                        label: Text(switch (option) {
+                          TaskFilter.all => 'All',
+                          TaskFilter.pending => 'Pending',
+                          TaskFilter.completed => 'Completed',
+                        }),
+                        selected: filter == option,
+                        onSelected: (_) => setState(() => filter = option),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                if (filter == TaskFilter.completed && count == 0)
+                  const Text('No completed tasks yet.'),
+                if (filter == TaskFilter.pending && count == tasks.length)
+                  const Text('No pending tasks.'),
+                for (var i = 0; i < tasks.length; i++)
+                  if (filter == TaskFilter.all ||
+                      completed.contains(i) == (filter == TaskFilter.completed))
+                    buildTask(i, colors),
               ],
             ),
           ),
