@@ -69,6 +69,8 @@ class _LabChecklistState extends State<LabChecklist> {
     final colors = Theme.of(context).colorScheme;
     final count = completed.length;
 
+    final covered = completed.fold<int>(0, (sum, i) => sum + tasks[i].$4);
+    final total = tasks.fold<int>(0, (sum, task) => sum + task.$4);
     return Scaffold(
       body: SafeArea(
         child: Align(
@@ -123,6 +125,11 @@ class _LabChecklistState extends State<LabChecklist> {
                           fontSize: 19,
                           fontWeight: FontWeight.w600,
                         ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        'Completed tasks cover $covered of $total marks',
+                        style: const TextStyle(color: Colors.white),
                       ),
                       const SizedBox(height: 14),
                       LinearProgressIndicator(
