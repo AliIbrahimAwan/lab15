@@ -90,6 +90,11 @@ class _LabChecklistState extends State<LabChecklist> {
                         letterSpacing: 2,
                       ),
                     ),
+                    const Spacer(),
+                    TextButton(
+                      onPressed: completed.isEmpty ? null : resetProgress,
+                      child: const Text('Reset'),
+                    ),
                   ],
                 ),
                 const SizedBox(height: 10),
@@ -135,6 +140,22 @@ class _LabChecklistState extends State<LabChecklist> {
               ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+
+  void resetProgress() {
+    final previous = Set<int>.of(completed);
+    setState(completed.clear);
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.clearSnackBars();
+    messenger.showSnackBar(
+      SnackBar(
+        content: const Text('Progress reset'),
+        action: SnackBarAction(
+          label: 'Undo',
+          onPressed: () => setState(() => completed.addAll(previous)),
         ),
       ),
     );
