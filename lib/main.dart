@@ -55,6 +55,13 @@ class _LabChecklistState extends State<LabChecklist> {
     ),
   ];
 
+  static const tips = [
+    'Create an empty public repository. Push main and check that lib/main.dart appears on GitHub.',
+    'Use git branch to check for feature-ui and git log --oneline to review your commits.',
+    'Build the web app with the repository name in the base path. Open the published URL and test a checkbox.',
+    'Build a release APK and attach it to a tagged release. Check the download under Assets.',
+    'Include the app purpose, setup steps, screenshots, live demo and APK download link.',
+  ];
   final completed = <int>{};
 
   @override
@@ -142,7 +149,23 @@ class _LabChecklistState extends State<LabChecklist> {
       color: Colors.white,
       child: CheckboxListTile(
         value: done,
-        secondary: Icon(icon, color: colors.primary),
+        secondary: IconButton(
+          tooltip: 'Help for $title',
+          icon: Icon(icon, color: colors.primary),
+          onPressed: () => showDialog<void>(
+            context: context,
+            builder: (context) => AlertDialog(
+              title: Text(title),
+              content: Text(tips[index]),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('Close'),
+                ),
+              ],
+            ),
+          ),
+        ),
         title: Text(
           '$title · $marks marks',
           style: TextStyle(
