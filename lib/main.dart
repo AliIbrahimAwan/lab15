@@ -14,6 +14,12 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF5144BF)),
         scaffoldBackgroundColor: const Color(0xFFF5F5FC),
       ),
+      darkTheme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF998AFF),
+          brightness: Brightness.dark,
+        ),
+      ),
       home: const LabChecklist(),
     );
   }
@@ -139,10 +145,20 @@ class _LabChecklistState extends State<LabChecklist> {
     return Card(
       margin: const EdgeInsets.only(bottom: 10),
       elevation: 0,
-      color: Colors.white,
+      color: done ? colors.secondaryContainer : colors.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: BorderSide(
+          color: done ? colors.secondary : colors.outlineVariant,
+        ),
+      ),
       child: CheckboxListTile(
         value: done,
-        secondary: Icon(icon, color: colors.primary),
+        secondary: CircleAvatar(
+          backgroundColor: colors.primaryContainer,
+          foregroundColor: colors.onPrimaryContainer,
+          child: Icon(done ? Icons.check : icon),
+        ),
         title: Text(
           '$title · $marks marks',
           style: TextStyle(
